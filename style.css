@@ -1,0 +1,207 @@
+:root {
+    --bg-modal: rgba(0, 0, 0, 0.6);
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); /* Fundo escuro premium */
+    color: #0f172a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* TOPO */
+.header {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    color: white;
+    text-align: center;
+    padding: 16px;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* CONTAINER */
+.container {
+    width: 100%;
+    max-width: 420px;
+    padding: 30px 20px;
+    flex: 1;
+}
+
+/* CARD */
+.card {
+    background: rgba(255, 255, 255, 0.98);
+    padding: 30px;
+    border-radius: 22px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+/* TITULO */
+h1 {
+    font-size: 26px;
+    margin-bottom: 12px;
+    color: #e63946; /* Vermelho forte para "Feirão" */
+    margin-top: 0;
+}
+
+/* DESCRIÇÃO */
+.description {
+    font-size: 15px;
+    color: #334155;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+/* BENEFICIOS */
+.benefits {
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.benefits div {
+    background: #fff1f2; /* Fundo vermelho bem claro */
+    border: 1px solid #ffe4e6;
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #475569;
+}
+
+/* BOTÃO */
+.cta {
+    display: block;
+    text-align: center;
+    background: linear-gradient(90deg, #ff416c, #ff4b2b); /* Gradiente Vermelho vibrante / Laranja */
+    color: white;
+    padding: 20px;
+    border-radius: 16px;
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 10px 25px rgba(255, 65, 108, 0.5);
+    transition: transform 0.25s, box-shadow 0.25s;
+    margin-bottom: 20px;
+}
+
+.cta:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 35px rgba(255, 65, 108, 0.7);
+}
+
+/* RODAPÉ */
+.footer {
+    margin-top: 25px;
+    font-size: 12px;
+    color: #64748b;
+    text-align: center;
+}
+
+/* LINKS */
+.links {
+    margin-top: 12px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.links a {
+    color: #e63946;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.links a:hover {
+    text-decoration: underline;
+}
+
+/* Modals */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-modal);
+    z-index: 90;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(3px);
+}
+
+.modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -40%);
+    width: 90%;
+    max-width: 500px;
+    background: #fff;
+    border-radius: 12px;
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    text-align: left;
+}
+
+.modal.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%);
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    border-bottom: 1px solid #eee;
+}
+
+.modal-header h3 {
+    font-size: 1.2rem;
+    color: #121212;
+    margin: 0;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #999;
+    transition: color 0.2s ease;
+}
+
+.close-btn:hover {
+    color: #e63946;
+}
+
+.modal-body {
+    padding: 25px;
+    max-height: 70vh;
+    overflow-y: auto;
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.6;
+}
+
+.modal-body p {
+    margin-bottom: 15px;
+    margin-top: 0;
+}
